@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lantern Isle</title>
+<meta name="claude:search" content="A harbour trading and auction game for 3 to 5 seabird merchants. Craft goods, set prices, buy from rivals, ship cargo to an island and sell it by sealed bid. Play against computer merchants on easy, medium or hard, or online with friends using a room code. Includes a guided first voyage, a coach with strategy tips, and full rules. Opens on an illustrated sunset title page. Bright harbour in teal, coral and yellow. An economic board game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sea:#0c6b78;--deep:#07505b;--foam:#e9f8f5;--card:#fff;--ink:#0b2f36;--dim:#47666b;--sun:#ffd23f;--coral:#f2604c;--line:#c5e3de}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grandstander,Figtree,sans-serif;font-weight:800;line-height:1.08;margin:0}
+h2{font-size:26px}h3{font-size:19px}p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;background:var(--foam);padding:8px 14px;font-weight:700;cursor:pointer}
+button.go{background:var(--sun);box-shadow:0 3px 0 #c99a00}button.go:active{transform:translateY(2px);box-shadow:0 1px 0 #c99a00}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input{min-height:44px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:6px 12px;width:100%;font-size:16px}
+[hidden]{display:none!important}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.stackv{display:grid;gap:12px}
+.good{width:30px;height:30px;flex:none;vertical-align:middle}.bird{width:44px;height:44px;flex:none}
+.seg{display:flex;border-radius:12px;background:var(--line);padding:3px}.seg button{flex:1;background:none;min-height:40px;padding:4px 10px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="g0" viewBox="0 0 32 32"><path d="M7 11h18c4 5 3 17-3 18H10C4 28 3 16 7 11z" fill="#ffbe1a"/><path d="M20 11h5c4 5 3 17-3 18h-4c5-3 5-13 2-18z" fill="#e39300"/><rect x="6" y="6" width="20" height="6" rx="2" fill="#8a4b12"/><path d="M12 17l4-2.300 4 2.300v5l-4 2.300-4-2.300z" fill="#fff3c4"/></symbol>
+<symbol id="g1" viewBox="0 0 32 32"><path d="M8 27a6 6 0 0 1-3-11 6 6 0 0 1 7-8 6 6 0 0 1 10 1 6 6 0 0 1 6 9 5.500 5.500 0 0 1-4 9z" fill="#fff" stroke="#8fa9ae" stroke-width="1.500"/><path d="M11 15a3 3 0 1 1 3 3m6-5a3 3 0 1 1 2 5M12 23a3 3 0 1 1 5-2" fill="none" stroke="#8fa9ae" stroke-width="1.800" stroke-linecap="round"/></symbol>
+<symbol id="g2" viewBox="0 0 32 32"><path d="M9 11h16l5 14H3z" fill="#d9591f"/><path d="M9 11l4-4h15l-3 4z" fill="#ffa06b"/><path d="M25 11l3-4 3 14-1 4z" fill="#9c3608"/><path d="M11 15h11l2 6H9z" fill="#b84413"/></symbol>
+<symbol id="g3" viewBox="0 0 32 32"><path d="M13 9h6v4c6 2 8 6 8 10 0 4-3 6-5 6H10c-2 0-5-2-5-6 0-4 2-8 8-10z" fill="#4a48d4"/><path d="M19 13c6 2 8 6 8 10 0 4-3 6-5 6h-3c4-4 4-11 0-16z" fill="#2c2a96"/><rect x="12" y="3" width="8" height="7" rx="1.500" fill="#c9a27a"/><path d="M9 22c0-3 2-5 4-6" stroke="#b9b8ff" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="g4" viewBox="0 0 32 32"><path d="M9 9h16a7 7 0 0 1 0 14H9z" fill="#1d7a4a"/><path d="M14 13h13M13 18h15" stroke="#0f5230" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="16" r="7" fill="#c9ecc0"/><circle cx="9" cy="16" r="4" fill="none" stroke="#1d7a4a" stroke-width="1.600"/><circle cx="9" cy="16" r="1.200" fill="#1d7a4a"/></symbol>
+<g id="k0"><path d="M8 48c0-14 6-32 17-32s16 14 16 32z" fill="#1c2430"/><ellipse cx="26" cy="23" rx="9" ry="8" fill="#fff"/><path d="M33 17c8 0 11 5 11 9-4 1-8 1-12-1z" fill="#ff7a2f"/><path d="M33 17c3 1 4 5 2 8l-3 0z" fill="#ffc83d"/><circle cx="27" cy="21" r="2.300" fill="#1c2430"/><path d="M13 14c3-8 20-9 24-1l-3 3H15z" fill="#d23b45"/></g><symbol id="b0" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#a8e0ea"/><use href="#k0"/></symbol>
+<g id="k1"><path d="M8 48c-2-15 3-34 14-34s13 12 14 34z" fill="#fff"/><path d="M27 21l18 4c-1 8-12 12-19 5z" fill="#ff9d4d"/><path d="M27 21l18 4-19 1z" fill="#d9691c"/><circle cx="24" cy="21" r="2.300" fill="#1c2430"/><path d="M11 15c0-9 21-10 23-2z" fill="#2458a8"/><rect x="10" y="13" width="26" height="4" rx="2" fill="#163a72"/></g><symbol id="b1" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#ffd9a0"/><use href="#k1"/></symbol>
+<g id="k2"><path d="M12 48c4-9 6-12 5-20s4-14 11-13 9 9 5 14-3 11 2 19z" fill="#6d8794"/><path d="M31 20l16 4-17 3z" fill="#ffc83d"/><path d="M15 17c4-6 14-6 17-1l-19 5-9 5z" fill="#1c2430"/><circle cx="27" cy="22" r="2.200" fill="#fff"/><circle cx="27.500" cy="22" r="1.300" fill="#1c2430"/><path d="M16 37c6 4 12 4 18 1l1 5c-7 3-14 3-20-1z" fill="#f2604c"/></g><symbol id="b2" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#cdbdf2"/><use href="#k2"/></symbol>
+<g id="k3"><path d="M7 48c0-13 6-32 17-32s16 16 15 32z" fill="#fff"/><path d="M7 48c0-7 2-12 5-16 6 4 7 10 7 16z" fill="#93a7b5"/><path d="M33 22l13 3c1 3-1 5-4 4l-10-1z" fill="#ffb81f"/><circle cx="28" cy="22" r="2.300" fill="#1c2430"/><path d="M12 16h24l-3-5c-4-4-14-4-18 0z" fill="#ffd23f"/><path d="M9 16h30l2 4H8z" fill="#e39300"/></g><symbol id="b3" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#ffb3a6"/><use href="#k3"/></symbol>
+<g id="k4"><path d="M11 48c4-10 4-14 4-20 0-8 5-13 11-13s9 6 8 12-3 12 2 21z" fill="#16423f"/><path d="M31 21l15-1c2 2 1 4-1 4l-14 3z" fill="#e8c27a"/><path d="M29 26c3 0 4 2 3 4h-6z" fill="#ffc83d"/><circle cx="27" cy="21" r="2.500" fill="#35d3b4"/><circle cx="27" cy="21" r="1.200" fill="#0b1f1e"/><path d="M14 15l24-1-4-3-2-7H20l-2 7z" fill="#5d2f86"/></g><symbol id="b4" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#b9ecc4"/><use href="#k4"/></symbol>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb3b1"/><stop offset="1" stop-color="#0c7683"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ffd98a"/></linearGradient>
+<g id="tower"><path d="M-46 14c6-20 20-24 34-24 20-2 48 4 58 24 2 8-94 8-92 0z" fill="#ffe0a3"/><path d="M-34 8c8-16 24-14 34-14s24 2 32 14z" fill="#f2604c"/><path d="M4 8c6-6 12-10 8-13 9 1 15 6 20 13z" fill="#c93f36"/><path d="M-9 0l3-38H6l3 38z" fill="#fff"/><path d="M1 0V-38h5l3 38z" fill="#d6e6ea"/><path d="M-8 -12L8 -12 8.800 -4-8.800 -4zM-7-28L7-28 7.500-20-7.500-20z" fill="#d23b45"/><rect x="-7" y="-48" width="14" height="10" fill="#ffd23f"/><path d="M-9-48L0-57 9-48z" fill="#0b2f36"/><path d="M-10-38h20v3h-20z" fill="#0b2f36"/><path d="M-30 6v-9h12v9z" fill="#fff"/><path d="M-32-3l8-7 8 7z" fill="#5d2f86"/><path d="M18 6v-8h11v8z" fill="#fff"/><path d="M16-2l8-6 7 6z" fill="#2458a8"/></g>
+</defs></svg>
+
+<style>
+#title{position:relative;height:100%;min-height:520px;overflow:hidden;background:#0c6b78;color:#fff;cursor:pointer}
+#title svg{position:absolute;inset:0;width:100%;height:100%}
+#title>div{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:calc(6vh + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
+#title h1{font-size:clamp(58px,17.5vw,104px);line-height:.88;text-shadow:0 5px 0 #7a2348}
+#title p{font-size:19px;font-weight:700;margin-top:14px;text-shadow:0 2px 0 #7a2348}
+#title button{font-size:21px;min-height:58px;width:min(100%,320px);color:var(--ink)}
+#title .beam{transform-origin:400px 326px;animation:sweep 9s ease-in-out infinite alternate}#title .bob{animation:bob 4s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}@keyframes bob{to{transform:translateY(7px)}}
+@media(min-aspect-ratio:1/1){#title>div{align-items:flex-start;text-align:left;padding-left:6vw}#title h1{font-size:clamp(52px,7vw,112px)}#title p{max-width:240px}}
+</style>
+<main id="title" data-do="menu0">
+<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c2f63"/><stop offset=".55" stop-color="#f2604c"/><stop offset="1" stop-color="#ffd27a"/></linearGradient><linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb3b1"/><stop offset="1" stop-color="#07505b"/></linearGradient></defs>
+<rect width="800" height="520" fill="url(#dusk)"/><circle cx="400" cy="430" r="150" fill="#ffe9a8"/>
+<path d="M0 300c60-26 130-10 180 4s120 8 150-4v14H0zM480 250c50-20 140-18 190 0s90 8 130 0v18H480zM60 200c40-14 90-8 120 0s50 4 60 0v10H60z" fill="#ffb58a" opacity=".55"/>
+<path d="M0 510c60-70 120-84 180-60s70 40 100 60zM800 510c-50-90-130-110-190-70s-60 50-90 70z" fill="#a83a5e"/><path d="M0 510c40-34 90-40 130-26s50 18 70 26zM800 510c-40-44-100-50-140-30s-40 20-60 30z" fill="#7a2348"/>
+<path class="beam" d="M400 326L-60 220v150zM400 326L860 280v150z" fill="#fff6cf" opacity=".5"/>
+<rect y="505" width="800" height="295" fill="url(#deep)"/><path d="M270 516h260l-20 8H296zm24 15h212l-30 7H330zm30 14h150l-30 6h-84z" fill="#ffe9a8" opacity=".9"/>
+<use href="#tower" transform="translate(400 500) scale(3.6)"/>
+<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M508 372q9-9 17 0 9-9 17 0M540 300q7-7 13 0 7-7 13 0"/></g>
+<g transform="translate(256 575)"><path d="M-34 0h70c-4 18-12 22-22 22h-28C-26 22-32 14-34 0z" fill="#5a2c12"/><path d="M-2-4v-52C-24-46-32-22-30-4z" fill="#7b3fa0"/><path d="M4-4v-58c20 12 30 34 28 58z" fill="#fff"/></g>
+<g transform="translate(552 590) scale(1.1)"><path d="M-34 0h70c-4 18-12 22-22 22h-28C-26 22-32 14-34 0z" fill="#0b2f36"/><path d="M-2-4v-52C-24-46-32-22-30-4z" fill="#2458a8"/><path d="M4-4v-58c20 12 30 34 28 58z" fill="#ffd23f"/></g>
+<g class="bob"><path d="M396 560h8v110h-8z" fill="#3d1c0a"/><path d="M404 562l54 13-54 14z" fill="#ffd23f"/>
+<use href="#k1" transform="translate(262 588) scale(1.75)"/><use href="#k0" transform="translate(338 574) scale(2.2)"/><use href="#k4" transform="translate(432 590) scale(1.75)"/>
+<use href="#g0" x="244" y="640" width="46" height="46"/><use href="#g2" x="484" y="640" width="48" height="48"/><use href="#g3" x="520" y="636" width="44" height="50"/>
+<path d="M222 676h356c-8 70-44 104-96 104H312c-52 0-84-40-90-104z" fill="#5a2c12"/><path d="M470 780c50-14 72-50 78-104h30c-8 70-44 104-96 104z" fill="#3d1c0a"/><path d="M214 668h372v16H214z" fill="#ffd23f"/><path d="M234 712h330M248 742h296" stroke="#3d1c0a" stroke-width="4"/></g>
+<path d="M0 742c33-14 67-14 100 0s67 14 100 0 67-14 100 0 67 14 100 0 67-14 100 0 67 14 100 0 67-14 100 0 67 14 100 0v58H0z" fill="#07505b"/>
+</svg>
+<div><header><h1>Lantern<br>Isle</h1><p>A harbour trading game for 3 to 5 merchants</p></header><button class="go" data-do="menu0">Set sail</button></div></main>
+
+<style>
+#home{min-height:100%;display:flex;flex-direction:column;background:var(--sea)}
+#home>svg{display:block;width:100%;height:auto;max-height:56vh;background:#ffd98a}
+#home>div{width:min(100%,560px);margin:0 auto;padding:18px 16px 32px;display:grid;gap:12px;color:#fff}
+#home h1{font-size:clamp(40px,11vw,52px)}
+#home button{color:var(--ink);text-align:left;padding:12px 16px;display:grid;font-size:18px}
+#home button span{font-size:14px;font-weight:400}
+</style>
+<main id="home" hidden>
+<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A lighthouse island at sunset with trading boats sailing in">
+<rect width="400" height="250" fill="url(#sky)"/><circle cx="300" cy="92" r="34" fill="#fff3c4"/>
+<path d="M0 60c30-14 60-6 84 0s60 6 70 0v10H0zM250 40c24-10 60-8 90 0s40 6 60 2v14H250z" fill="#fff" opacity=".45"/>
+<path d="M0 122c40-24 80-20 120 0zM290 122c30-16 70-22 110-14v14z" fill="#b34a6b"/>
+<rect y="118" width="400" height="132" fill="url(#wat)"/><path d="M268 124h66l-8 4h-50zm6 9h54l-10 4h-36z" fill="#fff3c4"/>
+<path d="M172 78L20 44v34z" fill="#fff3c4" opacity=".5"/><use href="#tower" transform="translate(172 128) scale(1.35)"/>
+<g transform="translate(70 172)"><path d="M-34 0h70c-4 18-12 22-22 22h-28C-26 22-32 14-34 0z" fill="#5a2c12"/><path d="M4 22c12-4 18-12 20-22h12c-4 18-12 22-22 22z" fill="#3d1c0a"/><path d="M-2-4v-52C-24-46-32-22-30-4z" fill="#7b3fa0"/><path d="M4-4v-58c20 12 30 34 28 58z" fill="#fff"/><use href="#g0" x="-26" y="-16" width="18" height="18"/><use href="#g3" x="8" y="-16" width="18" height="18"/></g>
+<g transform="translate(322 200) scale(1.25)"><path d="M-34 0h70c-4 18-12 22-22 22h-28C-26 22-32 14-34 0z" fill="#0b2f36"/><path d="M4-4v-58c20 12 30 34 28 58z" fill="#ffd23f"/><path d="M-2-4v-52C-24-46-32-22-30-4z" fill="#f2604c"/><use href="#b0" x="-18" y="-34" width="34" height="34"/></g>
+<path d="M0 232c20-8 40-8 60 0s40 8 60 0 40-8 60 0 40 8 60 0 40-8 60 0 40 8 60 0 40-8 40-4v22H0z" fill="#0c6b78"/>
+</svg>
+<div>
+<h1>Lantern Isle</h1><p>Craft goods, name your prices, load your ship and win the auction at the lighthouse.</p>
+<button id="b-resume" class="go" data-do="resume" hidden>Continue your game<span>Pick up where you left off</span></button>
+<button class="go" data-do="setup">Play the computer<span>2 to 4 rivals, each easy, medium or hard</span></button>
+<button data-do="online">Play online<span>Share a room code with friends</span></button>
+<button data-do="tutorial">Guided first voyage<span>Learn by playing, one step at a time</span></button>
+<button data-do="rules">Rules and strategy<span>The whole game on one page</span></button>
+</div></main>
+
+<style>
+.page{min-height:100%;background:var(--foam);padding:16px 16px 40px}.page>div{width:min(100%,640px);margin:0 auto;display:grid;gap:16px}
+.seat{background:#fff;border-radius:16px;padding:12px;display:grid;gap:10px}
+.birds{display:flex;gap:8px;flex-wrap:wrap}.birds button{padding:3px;border-radius:50%;background:none;min-height:0}.birds [aria-pressed=true]{box-shadow:0 0 0 4px var(--coral)}
+.code{font:800 44px/1 Grandstander,sans-serif;letter-spacing:.12em}
+.err{color:#a52416;font-weight:600}
+#rules section{background:#fff;border-radius:16px;padding:16px;display:grid;gap:10px}
+#rules li{margin-bottom:6px}#rules ul{margin:0;padding-left:20px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:600}.flow div{background:var(--foam);border-radius:12px;padding:8px 4px}.flow b{display:block;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+</style>
+<main id="page" class="page" hidden></main>
+
+<style>
+#game{min-height:100%;padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+#top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--deep);color:#fff}
+#top b{font-family:Grandstander,Figtree,sans-serif;font-size:18px;flex:1}#top button{background:#ffffff22;color:#fff;min-height:40px;padding:4px 12px}
+#sup{display:flex;justify-content:space-around;background:var(--deep);color:#fff;padding:0 8px 8px;font-weight:700}#sup span{display:flex;align-items:center;gap:3px}#sup .good{width:24px;height:24px}#sup .low{color:var(--sun)}
+#map{display:block;width:100%;max-height:48vh;background:url(#wat)}
+#map .ship{transition:transform .8s ease-in-out}#map text{font:700 14px Figtree,sans-serif;fill:#fff;text-anchor:middle}
+#map .q{cursor:pointer}
+#say{background:var(--ink);color:#fff;padding:10px 14px}#say b{color:var(--sun)}#say p{font-size:15px}
+#coach{background:var(--sun);padding:10px 14px;font-size:15px}#coach button{background:var(--ink);color:#fff;margin-top:8px}
+#boards{display:grid;gap:10px;padding:12px}
+.mer{background:#fff;border-radius:16px;padding:10px 12px;display:grid;gap:8px;border:3px solid transparent}.mer.on{border-color:var(--sun)}
+.mer header{display:flex;gap:10px;align-items:center}.mer header div{flex:1;line-height:1.25}.mer header small{color:var(--dim);font-size:14px}.cash{font:800 24px Grandstander,sans-serif}
+.store{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:center;font-size:14px;font-weight:700}.store>div{display:flex;gap:5px;flex-wrap:wrap;min-height:38px;align-items:center}
+.cr{display:inline-flex;align-items:center;background:var(--foam);border-radius:10px;padding:3px 7px 3px 3px;font-weight:700;font-size:15px;gap:2px;min-height:0;border:2px solid transparent}.cr .good{width:26px;height:26px}
+button.cr{min-height:46px;font-size:17px;padding-right:12px}button.cr[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
+.slot{width:28px;height:28px;border:2px dashed #a9cdc8;border-radius:8px}
+.none{color:var(--dim);font-weight:400}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;z-index:5}
+#bar button{padding:4px;font-size:15px;min-height:52px}#bar .hot{animation:glow 1s infinite alternate;background:var(--sun)}
+@keyframes glow{to{box-shadow:0 0 0 5px #ffd23f88}}
+@media(min-width:900px){#game{display:grid;grid-template-columns:minmax(0,1fr) 430px;grid-template-rows:auto auto auto auto 1fr;align-content:start}#top,#sup{grid-column:1/-1}#map{grid-column:1;max-height:70vh}#say,#coach{grid-column:1}#boards{grid-column:2;grid-row:3/span 3}#bar{grid-template-columns:repeat(8,minmax(0,1fr))}#game{padding-bottom:84px}}
+</style>
+<main id="game" hidden>
+<div id="top"><b id="round"></b><button data-do="log">Log</button><button data-do="menu">Menu</button></div>
+<div id="sup" aria-label="Goods left to craft"></div>
+<svg id="map" viewBox="0 0 400 236" role="img" aria-label="Harbour map"></svg>
+<div id="say" aria-live="polite"></div>
+<div id="coach"></div>
+<div id="boards"></div>
+<div id="bar"></div>
+</main>
+
+<style>
+#veil{position:fixed;inset:0;background:#062b32a8;z-index:10;display:flex;align-items:flex-end;justify-content:center}
+#sheet{background:var(--foam);border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));width:min(100%,560px);max-height:86%;overflow-y:auto;display:grid;gap:14px;align-content:start}
+@media(min-width:700px){#veil{align-items:center}#sheet{border-radius:22px}}
+#sheet header{display:flex;align-items:center;gap:10px}#sheet header h2{flex:1}
+.tip{background:#fff1b8;border-radius:12px;padding:10px 12px;font-size:15px}.tip b{display:block}
+.line{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px}.line>span{flex:1;font-weight:600}.line small{display:block;font-weight:400;color:var(--dim);font-size:14px}
+.stp{display:flex;align-items:center;gap:4px}.stp button{width:44px;font-size:22px;padding:0;line-height:1}.stp output{min-width:44px;text-align:center;font:800 22px Grandstander,sans-serif}
+.big{font:800 46px Grandstander,sans-serif}
+.wide{width:100%}
+.con{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}.con div{background:#fff;border-radius:12px;padding:6px 2px;font:800 18px Grandstander,sans-serif}.con small{display:block;font:400 13px Figtree,sans-serif}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;z-index:20;width:max-content;max-width:92vw}
+</style>
+<div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status" hidden></div>
+<script src="js/engine.js"></script>
+<script src="js/online.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
